@@ -32,3 +32,4 @@ backend/data/*.pdf
 
 # Ignore model cache (optional)
 .cache/
+.env
