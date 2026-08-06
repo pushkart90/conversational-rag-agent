@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid RAG Chatbot</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Markdown Parser Support -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ====================================== -->
+    <!-- HEADER -->
+    <!-- ====================================== -->
+    <div class="header">
+        <h1>🤖 Hybrid RAG Chatbot</h1>
+
+        <button 
+            id="clearBtn" 
+            type="button" 
+            onclick="clearChat()">
+            🗑 Clear Chat
+        </button>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- PDF Upload -->
+    <!-- ====================================== -->
+    <div class="upload-section">
+        <input 
+            type="file" 
+            id="pdfFile" 
+            accept=".pdf">
+
+        <button 
+            id="uploadBtn" 
+            type="button" 
+            onclick="uploadPDF(event)">
+            📄 Upload PDF
+        </button>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- Current PDF Status -->
+    <!-- ====================================== -->
+    <div 
+        id="currentPdf" 
+        class="current-pdf">
+        📄 No PDF Uploaded
+    </div>
+
+    <!-- ====================================== -->
+    <!-- Chat Area -->
+    <!-- ====================================== -->
+    <div 
+        id="chat-box" 
+        class="chat-box">
+    </div>
+
+    <!-- ====================================== -->
+    <!-- Input Area -->
+    <!-- ====================================== -->
+    <div class="input-area">
+        <input 
+            id="question" 
+            type="text" 
+            placeholder="Ask anything about your PDF..." 
+            autocomplete="off">
+
+        <button 
+            id="sendBtn" 
+            type="button" 
+            onclick="sendQuestion()">
+            Send
+        </button>
+    </div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- Socket.IO Library -->
+<!-- ====================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+
+<!-- ====================================== -->
+<!-- Main Application Script -->
+<!-- ====================================== -->
+<script src="script.js"></script>
+
+</body>
+</html>
