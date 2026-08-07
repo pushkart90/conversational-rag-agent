@@ -36,7 +36,17 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 # Keyword triggers for live human agent escalation
 ESCALATION_KEYWORDS = [
     "agent", "human", "support", "person", "representative", 
-    "help me live", "transfer", "talk to human", "real person"
+    "help me live", "transfer", "talk to human", "real person",
+    "customer care",
+    "customer support",
+    "representative",
+    "live agent",
+    "real person",
+    "help me",
+    "call",
+    "transfer",
+    "baat karao",
+    "custome care"
 ]
 
 # ==========================================================
