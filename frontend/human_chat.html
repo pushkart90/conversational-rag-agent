@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Human Support - RAG Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .split-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            height: 480px;
+        }
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .panel-header {
+            background: #0084ff;
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .panel-header.agent {
+            background: #0056b3;
+        }
+        .panel-chat-box {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background: #f9fbfd;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .msg-bubble {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .msg-customer {
+            align-self: flex-end;
+            background-color: #0084ff;
+            color: white;
+            border-bottom-right-radius: 2px;
+        }
+        .msg-agent {
+            align-self: flex-start;
+            background-color: #e4e6eb;
+            color: #050505;
+            border-bottom-left-radius: 2px;
+        }
+        .msg-time {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 3px;
+            text-align: right;
+        }
+        .transferred-history {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e6f7ff;
+            color: #1890ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #52c41a;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" style="max-width: 900px;">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🎧 Live Human Support Gateway</h1>
+        <button id="backBtn" type="button" onclick="backToChatbot()" style="background-color: #6c757d;">
+            ⬅ Back to AI Chatbot
+        </button>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+        <div class="status-badge">
+            <span class="dot"></span> 🟢 Live Session Connected
+        </div>
+        <div style="font-size: 12px; color: #666;">
+            Chat ID: <b id="chatIDDisplay">#RAG-SUPPORT-8942</b>
+        </div>
+    </div>
+
+    <!-- TRANSFERRED CONVERSATION SUMMARY -->
+    <div id="transferredContext" class="transferred-history" style="margin-top: 10px;">
+        <b>📋 Transferred Context from AI Chatbot:</b>
+        <div id="historyPreview" style="margin-top: 6px; color: #555; max-height: 80px; overflow-y: auto;">
+            <i>Loading previous context...</i>
+        </div>
+    </div>
+
+    <!-- SPLIT PANEL CHAT -->
+    <div class="split-container">
+        
+        <!-- CUSTOMER PANEL -->
+        <div class="chat-panel">
+            <div class="panel-header">
+                <span>👤 Customer Window</span>
+                <span style="font-size: 11px; opacity: 0.8;">User View</span>
+            </div>
+            <div id="customer-chat-box" class="panel-chat-box"></div>
+            <div class="input-area" style="padding: 8px;">
+                <input id="customerInput" type="text" placeholder="Type customer reply..." autocomplete="off">
+                <button id="sendCustomerBtn" type="button" onclick="sendCustomerMessage()">Send</button>
+            </div>
+        </div>
+
+        <!-- SERVICE AGENT PANEL -->
+        <div class="chat-panel">
+            <div class="panel-header agent">
+                <span>🎧 Service Agent Window</span>
+                <span style="font-size: 11px; opacity: 0.8;">Agent View</span>
+            </div>
+            <div id="agent-chat-box" class="panel-chat-box"></div>
+            <div class="input-area" style="padding: 8px;">
+                <input id="agentInput" type="text" placeholder="Type agent response..." autocomplete="off">
+                <button id="sendAgentBtn" type="button" onclick="sendAgentMessage()" style="background-color: #0056b3;">Reply</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="human_chat.js"></script>
+</body>
+</html>

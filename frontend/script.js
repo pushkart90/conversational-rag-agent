@@ -39,14 +39,35 @@ socket.on("chat_response", (data) => {
         appendErrorMessage(data.error);
         return;
     }
+if (data.escalated) {
 
     appendBotMessage(data);
 
-    if (data.answer) {
-        conversationHistory.push({ role: "assistant", content: data.answer });
-    }
+    localStorage.setItem(
+        "escalationReason",
+        data.escalation_reason || "EXPLICIT_HELP_FLAG"
+    );
+
     saveChatHistory();
-});
+
+
+    setTimeout(() => {
+        window.location.href = "human_chat.html";
+    }, 1200);
+
+    return;}
+
+
+appendBotMessage(data);
+
+if (data.answer) {
+    conversationHistory.push({
+        role: "assistant",
+        content: data.answer
+    });
+}
+
+saveChatHistory(); });
 
 // ==========================================
 // Lifecycle Handler
@@ -298,4 +319,4 @@ function escapeHtml(text) {
 // Export for global event handling
 window.uploadPDF = uploadPDF;
 window.sendQuestion = sendQuestion;
-window.clearChat = clearChat;
+window.clearChat = clearChat; 
